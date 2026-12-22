@@ -1,0 +1,22 @@
+
+Call:
+lm(formula = ifng_score ~ tcell_bulk_score + mye_bulk_score, 
+    data = pre_sub)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.53960 -0.20844  0.03833  0.20906  0.74717 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)    
+(Intercept)       1.96875    0.22430   8.777 2.17e-11 ***
+tcell_bulk_score  0.33498    0.05110   6.555 4.24e-08 ***
+mye_bulk_score    0.13136    0.05073   2.589   0.0128 *  
+---
+Signif. codes:  
+0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.3104 on 46 degrees of freedom
+Multiple R-squared:  0.7903,	Adjusted R-squared:  0.7812 
+F-statistic:  86.7 on 2 and 46 DF,  p-value: 2.485e-16
+
