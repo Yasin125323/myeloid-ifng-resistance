@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+type: software
+title: "Cell-type-resolved interferon signaling reveals a myeloid interferon program in immunotherapy-resistant melanoma that bulk signatures miss"
+abstract: "Myeloid interferon signaling is enriched in immunotherapy non-responders in GSE120575 single-cell pseudobulk (1,728 gated myeloid cells; HALLMARK_INTERFERON_GAMMA_RESPONSE NES 2.835, adjusted p 1.22e-22), while bulk IFN-gamma scoring in GSE91061 does not separate response groups (AUC 0.590, p 0.398) and mainly tracks T-cell-associated inflammation (r 0.872)."
+authors:
+  - family-names: "Yasin"
+    given-names: "Muhammad"
+    affiliation: "BioVerse (registered with the Federal Board of Revenue [FBR], Pakistan), Post Office Qutabpur, Chak No. 315/WB, Tehsil Dunyapur, District Lodhran, Pakistan"
+    email: "dogar552@gmail.com"
+repository-code: "https://github.com/Yasin125323/myeloid-ifng-resistance"
+doi: "10.5281/zenodo.25531783"
+license: MIT
+version: "1.1.0"
+date-released: "2026-12-22"
+keywords:
+  - melanoma
+  - immunotherapy resistance
+  - interferon-gamma
+  - myeloid cells
+  - single-cell RNA sequencing
+  - pseudobulk
+  - biomarker
