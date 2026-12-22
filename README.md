@@ -12,9 +12,9 @@ Code, figures, and derived result tables supporting the manuscript of the same t
 
 Bulk interferon-gamma (IFN-γ) signatures mix signals from multiple cell types. We reanalyzed melanoma single-cell RNA sequencing (GSE120575) at myeloid-cell resolution and tested whether the resulting program is detectable in bulk transcriptomes (GSE91061).
 
-- **Discovery (GSE120575, Sade-Feldman et al.):** 16,291 CD45+ cells from 48 melanoma samples (anti-PD-1 / anti-CTLA-4). Myeloid-enriched cells were gated with 18-gene myeloid vs 12-gene lymphoid marker scores (see below), yielding **1,728 gated cells**, of which 1,651 cells in 33 patient/timepoint samples with ≥10 myeloid cells entered pseudobulk analysis (9 responder, 24 non-responder; 13 pre-treatment, 20 post-treatment).
+- **Discovery (GSE120575, Sade-Feldman et al.):** 16,291 CD45+ cells from 48 melanoma samples (anti-PD-1 / anti-CTLA-4). Myeloid-enriched cells were gated with 18-gene myeloid vs 12-gene lymphoid marker scores (see below), yielding **1,728 gated cells**, of which 1,651 cells in 33 patient/timepoint samples with ≥10 myeloid cells entered pseudobulk analysis (9 responder, 24 non-responder; 12 pre-treatment, 21 post-treatment).
 - **Pathway result:** myeloid `HALLMARK_INTERFERON_GAMMA_RESPONSE` was enriched in non-responders (NES = 2.835, nominal p = 2.44×10⁻²⁴, BH-adjusted p = 1.22×10⁻²²; 196 measured genes, 82.1% positive log fold change, median logFC 0.458; fgsea leading edge 104 genes). Interferon-alpha response was also enriched (NES = 2.948, adjusted p = 4.25×10⁻¹⁹). No individual gene passed FDR < 0.05 (26,362 genes; minimum adjusted p = 0.132) — a coordinated program, not a single-gene effect. Sensitivity tests: limma `camera` significant for IFN-γ (p = 2.257×10⁻⁷, FDR = 3.762×10⁻⁶); `fry` not significant (directional p = 0.0937, FDR = 0.202).
-- **Bulk validation (GSE91061, Riaz et al.):** pre-treatment bulk IFN-γ score (mean log2(FPKM+1) of 108/200 Hallmark IFN-γ genes; 10 responders, 39 non-responders) did not separate response groups (median 3.792 vs 3.671; Wilcoxon p = 0.398; AUC = 0.590). Bulk IFN-γ correlated more strongly with a T-cell score (r = 0.872, p = 3.68×10⁻¹⁶) than a myeloid score (r = 0.771, p = 9.11×10⁻¹¹); in a joint model, T-cell β = 0.335 (p = 4.24×10⁻⁸), myeloid β = 0.131 (p = 0.0128), R² = 0.790.
+- **Bulk validation (GSE91061, Riaz et al.):** pre-treatment bulk IFN-γ score (mean log2(FPKM+1) of 198/200 Hallmark IFN-γ genes present (IFI30, IRF9 absent; earlier 108 statement corrected); 10 responders, 39 non-responders) did not separate response groups (median 3.792 vs 3.671; Wilcoxon p = 0.398; AUC = 0.590). Bulk IFN-γ correlated more strongly with a T-cell score (r = 0.872, p = 3.68×10⁻¹⁶) than a myeloid score (r = 0.771, p = 9.11×10⁻¹¹); in a joint model, T-cell β = 0.335 (p = 4.24×10⁻⁸), myeloid β = 0.131 (p = 0.0128), R² = 0.790.
 
 **Interpretation:** a coordinated interferon program is enriched in myeloid cells from immunotherapy-resistant melanoma, but bulk IFN-γ scoring does not recover it because bulk signal is dominated by T-cell-associated inflammation. Chronicity and causality are not proven by these data.
 
@@ -33,7 +33,7 @@ Full lists are in `Table_S8_marker_gene_sets.csv`; per-sample gated counts are i
 - Pseudobulk: per patient/timepoint arithmetic mean of log2(TPM+1) across gated myeloid cells; samples with <10 myeloid cells excluded (33 retained). Aggregation implementation: `make_pseudobulk.awk`.
 - Differential expression: limma with design ~ response + timepoint, `duplicateCorrelation(block = patient)`, `lmFit` / `contrasts.fit` / `eBayes`; contrast non-responder − responder; Benjamini–Hochberg adjustment.
 - Pathway enrichment: fgsea on MSigDB Hallmark sets (`h.all.symbols.gmt`, already in this repository), genes ranked by limma moderated t, minSize = 15, maxSize = 500, seed 42, BH adjustment; camera/fry sensitivity analyses; leading-edge extraction (`Table_S7_leading_edge_genes.csv`).
-- Bulk scores: mean log2(FPKM+1) over detected Hallmark IFN-γ genes (108/200) and T-cell/myeloid marker sets; Wilcoxon rank-sum tests, AUC, Pearson correlations, multivariable linear model.
+- Bulk scores: mean log2(FPKM+1) over 198 present Hallmark IFN-γ genes and recovered 10-gene myeloid / 9-present-gene T-cell marker sets (Table S10); Wilcoxon rank-sum tests, AUC, Pearson correlations, multivariable linear model.
 - Software: R 4.6.2 (Posit Cloud), limma 3.66, fgsea 1.36.2. See `sessionInfo.txt` and `sessionInfo_versions_note.txt` — note the archived `sessionInfo.txt` captured only base packages; package versions were recorded from the Posit session on 2026-12-22, and a full `sessionInfo()` with limma/fgsea attached should be re-captured at the next end-to-end rerun.
 
 ## Contents
@@ -67,7 +67,7 @@ Full lists are in `Table_S8_marker_gene_sets.csv`; per-sample gated counts are i
 3. Run the limma/fgsea section of `analysis_pipeline_completed.R` (inputs: `pseudobulk_clean.rds`, `myeloid_gate.rds`, `h.all.symbols.gmt`) to regenerate Tables S1–S2, and the GSE91061 section (input: `Table_S3_GSE91061_annotation_scores.csv`) for the bulk validation statistics.
 4. Regenerate Figure 1 with `python3 make_figure1.py`.
 
-**Known reproducibility gaps (stated honestly):** the exact bulk T-cell/myeloid marker lists and the gene-identifier conversion rule that yielded 108/200 Hallmark IFN-γ genes in GSE91061 still need author confirmation before a fully end-to-end rerun from raw GEO files; the archived intermediate `.rds` objects (`pseudobulk_clean.rds`, `myeloid_gate.rds`) are not in this repository. The MSigDB Hallmark GMT (`h.all.symbols.gmt`) is subject to MSigDB's own terms of use.
+**Reproducibility note:** bulk score definition and marker lists were recovered by Posit reanalysis (archived score = 198-gene mean, r=1.000; Table S10). P4 annotation sensitivity and camera/fry results are in Table S10. Intermediate `.rds` objects are not in this repository. MSigDB GMT subject to MSigDB terms.
 
 ## Data availability
 
@@ -101,3 +101,5 @@ Please also cite the associated manuscript once published (link to be added). Ea
 ## License
 
 MIT License — see [LICENSE](LICENSE). Copyright (c) 2026 Muhammad Yasin, BioVerse. Note: earlier Zenodo records for this repository were archived under CC-BY-4.0; the MIT license applies from this update onward as approved by the author on 2026-12-22.
+
+Sensitivity analyses: Table_S10_sensitivity_summary.csv, Table_S10_bulk_marker_scores.csv, Table_S10_camera_tables.csv, Table_S10_fry_tables.csv, sensitivity_analyses.R.
