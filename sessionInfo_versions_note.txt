@@ -1,0 +1,4 @@
+R 4.6.2 (Posit Cloud, Ubuntu 24.04.5 LTS)
+limma 3.66
+fgsea 1.36.2
+Note: archived sessionInfo.txt captured only base packages; package versions above recorded from the Posit session on 2026-12-22. Re-capture full sessionInfo() with limma/fgsea attached before submission.
