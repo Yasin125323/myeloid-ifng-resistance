@@ -1,18 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite it as below."
-type: software
-title: "Cell-type-resolved interferon signaling reveals a myeloid interferon program in immunotherapy-resistant melanoma that bulk signatures miss"
-abstract: "Myeloid interferon signaling is enriched in immunotherapy non-responders in GSE120575 single-cell pseudobulk (1,728 gated myeloid cells; HALLMARK_INTERFERON_GAMMA_RESPONSE NES 2.835, adjusted p 1.22e-22), while bulk IFN-gamma scoring in GSE91061 does not separate response groups (AUC 0.590, p 0.398) and mainly tracks T-cell-associated inflammation (r 0.872)."
+title: "A suggestive, fragile myeloid interferon-response signal in melanoma checkpoint-blockade non-responders: a cautious reanalysis of GSE120575 with bulk-cohort comparison"
+version: "1.3.0"
+date-released: "2026-12-23"
 authors:
   - family-names: "Yasin"
     given-names: "Muhammad"
-    affiliation: "BioVerse (registered with the Federal Board of Revenue [FBR], Pakistan), Post Office Qutabpur, Chak No. 315/WB, Tehsil Dunyapur, District Lodhran, Pakistan"
+    affiliation: "BioVerse (registered with the Federal Board of Revenue [FBR], Pakistan)"
     email: "dogar552@gmail.com"
+    orcid: "https://orcid.org/0009-0006-7884-1338"
 repository-code: "https://github.com/Yasin125323/myeloid-ifng-resistance"
 doi: "10.5281/zenodo.25531783"
-license: MIT
-version: "1.1.0"
-date-released: "2026-12-22"
+abstract: "Cautious reanalysis: a suggestive, fragile, broad myeloid interferon-response signal in melanoma checkpoint-blockade non-responders (GSE120575 pseudobulk; corrected explicit-level rerun, Tables S1-S13), not IFN-gamma-specific and not confirmed by self-contained fry testing; bulk IFN-gamma in GSE91061 is an imprecise null mainly tracking T-cell-associated inflammation. Independent validation and real deconvolution required."
 keywords:
   - melanoma
   - immunotherapy resistance
@@ -20,4 +19,6 @@ keywords:
   - myeloid cells
   - single-cell RNA sequencing
   - pseudobulk
-  - biomarker
+  - GSE120575
+  - GSE91061
+license: MIT

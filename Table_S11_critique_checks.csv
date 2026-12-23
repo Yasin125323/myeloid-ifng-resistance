@@ -1,0 +1,17 @@
+check,source,quantity,value,note
+contrast_sensitivity,"Responder minus Non-responder (factor levels Non-responder,Responder; coef 2)",IFN-gamma median logFC baseline all33,-0.450058526008515,Down = lower in responders = higher in non-responders
+contrast_primary_S1,Labelled NonResponder minus Responder (timepoint-adjusted),IFN-gamma median logFC,0.457912292409843,82.1% positive; mirror magnitude of sensitivity
+contrast_primary_S1,Labelled NonResponder minus Responder,IFN-gamma leading-edge median logFC (104 genes),0.8030917400510775,
+hallmark_global,fgsea S2,pathways NES>0,48/50,
+hallmark_global,fgsea S2,pathways padj<0.05,37/50,all 37 NES>0
+genes,S1,genes FDR<0.05,0/26362,min adj.P=0.131963826103673
+cell_counts,S6,median cells responder vs non-responder,16 vs 39,AUC responder-higher=0.2014; p=0.0096 (S9)
+timepoint,S6,Pre/Post,12 Pre / 21 Post,Responder 4 Pre/5 Post; Non-responder 8 Pre/16 Post
+fry,S10 unweighted scenarios,IFN-gamma FDR range,0.139-0.682,baseline 0.188; pre-only 0.202; weighted min 0.057
+camera_P4,S10,relabel P4 both Responder camera p/FDR all33,p=0.1017 FDR=0.1589,pre-only p=0.1943 FDR=0.3737
+bulk,S4 pre n=49,IFN AUC responder-higher,0.5897435897435896,95% CI DeLong 0.359-0.787; bootstrap 0.364-0.800; p=0.398
+bulk_std_beta,S4+S5,standardized beta T-cell,0.671935,SD ifng=0.6636 T=1.3311 mye=1.3409
+bulk_std_beta,S4+S5,standardized beta myeloid,0.265419,unstandardized 0.335 vs 0.131
+marker_score_auc,S4,myeloid minus T-cell score AUC responder-higher,0.371795,"simple marker-score contrast, not MCP-counter/CIBERSORTx"
+marker_score_auc,S4,T-adjusted residual IFN AUC,0.394872,
+marker_score_auc,S4,myeloid score residualised on T AUC,0.397436,

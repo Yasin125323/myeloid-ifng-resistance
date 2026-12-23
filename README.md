@@ -1,105 +1,58 @@
-# Cell-type-resolved interferon signaling reveals a myeloid interferon program in immunotherapy-resistant melanoma that bulk signatures miss
+# A suggestive, fragile myeloid interferon-response signal in melanoma checkpoint-blockade non-responders: a cautious reanalysis of GSE120575 with bulk-cohort comparison
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25531783.svg)](https://doi.org/10.5281/zenodo.25531783)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Author:** Muhammad Yasin, MSc — BioVerse (registered with the Federal Board of Revenue [FBR], Pakistan), Post Office Qutabpur, Chak No. 315/WB, Tehsil Dunyapur, District Lodhran, Pakistan
-**Corresponding author:** Muhammad Yasin — dogar552@gmail.com — WhatsApp +971509182325
+**Corresponding author:** Muhammad Yasin (ORCID: https://orcid.org/0009-0006-7884-1338) — dogar552@gmail.com — WhatsApp +971509182325
 
-Code, figures, and derived result tables supporting the manuscript of the same title (prepared for *Journal for ImmunoTherapy of Cancer*; not yet published — update this line with the article/preprint link and citation when available).
+**Version 1.3.0 (23 December 2026) — cautious revision.** Code, manuscript, supplementary material, and derived result tables (Tables S1–S13 in the full repository; this update adds/replaces the files listed below). The manuscript is **not yet published**; journal submission is paused pending author review. Independent myeloid-resolved validation and real deconvolution are still required before any biomarker claim.
 
 ## Summary
 
-Bulk interferon-gamma (IFN-γ) signatures mix signals from multiple cell types. We reanalyzed melanoma single-cell RNA sequencing (GSE120575) at myeloid-cell resolution and tested whether the resulting program is detectable in bulk transcriptomes (GSE91061).
+Bulk interferon-gamma (IFN-γ) signatures mix signals from multiple cell types. We reanalyzed melanoma single-cell RNA sequencing (GSE120575) at myeloid-cell resolution and compared with bulk transcriptomes (GSE91061), with a deliberately cautious interpretation after external critique.
 
-- **Discovery (GSE120575, Sade-Feldman et al.):** 16,291 CD45+ cells from 48 melanoma samples (anti-PD-1 / anti-CTLA-4). Myeloid-enriched cells were gated with 18-gene myeloid vs 12-gene lymphoid marker scores (see below), yielding **1,728 gated cells**, of which 1,651 cells in 33 patient/timepoint samples with ≥10 myeloid cells entered pseudobulk analysis (9 responder, 24 non-responder; 12 pre-treatment, 21 post-treatment).
-- **Pathway result:** myeloid `HALLMARK_INTERFERON_GAMMA_RESPONSE` was enriched in non-responders (NES = 2.835, nominal p = 2.44×10⁻²⁴, BH-adjusted p = 1.22×10⁻²²; 196 measured genes, 82.1% positive log fold change, median logFC 0.458; fgsea leading edge 104 genes). Interferon-alpha response was also enriched (NES = 2.948, adjusted p = 4.25×10⁻¹⁹). No individual gene passed FDR < 0.05 (26,362 genes; minimum adjusted p = 0.132) — a coordinated program, not a single-gene effect. Sensitivity tests: limma `camera` significant for IFN-γ (p = 2.257×10⁻⁷, FDR = 3.762×10⁻⁶); `fry` not significant (directional p = 0.0937, FDR = 0.202).
-- **Bulk validation (GSE91061, Riaz et al.):** pre-treatment bulk IFN-γ score (mean log2(FPKM+1) of 198/200 Hallmark IFN-γ genes present (IFI30, IRF9 absent; earlier 108 statement corrected); 10 responders, 39 non-responders) did not separate response groups (median 3.792 vs 3.671; Wilcoxon p = 0.398; AUC = 0.590). Bulk IFN-γ correlated more strongly with a T-cell score (r = 0.872, p = 3.68×10⁻¹⁶) than a myeloid score (r = 0.771, p = 9.11×10⁻¹¹); in a joint model, T-cell β = 0.335 (p = 4.24×10⁻⁸), myeloid β = 0.131 (p = 0.0128), R² = 0.790.
+- **Discovery (GSE120575):** 16,291 CD45+ cells, 48 samples; 1,728 gated myeloid cells, 1,651 in 33 pseudobulk samples (9 responder, 24 non-responder; 12 pre, 21 post).
+- **Signal is broad and fragile, not IFN-γ-specific:** corrected explicit-level rerun (Table S13) reproduces IFN-γ NES 2.835, median logFC +0.458 (non-responder − responder), but IFN-α NES 2.948 is higher, 48/50 Hallmark sets have NES>0, 37 are fgsea-significant, and no gene passes FDR<0.05 (0/26,362, min adj.P=0.132). fgsea adjusted p-values treat genes as independent and are overstated.
+- **Correlation-aware tests disagree:** pre-treatment-only (n=12) camera FDR=3.76×10⁻⁶, fry FDR=0.202 (not significant). Relabelling patient P4, annotated in both response groups, abolishes camera significance.
+- **Cell-count attenuation:** adjusting for log gated-cell count reduces all-33 IFN-γ median logFC 0.458→0.297 (−35%) and pre-only 0.624→0.531 (−15%).
+- **Bulk comparison (GSE91061):** pre-treatment bulk IFN-γ (198/200 genes present; 10 vs 39) did not separate response (AUC 0.590, p=0.398, 95% CI 0.36–0.80) — an imprecise null, not proof of masking. It tracked T-cell score (r=0.872) more than myeloid (r=0.771); standardized β T-cell 0.67 vs myeloid 0.27. Expanded marker scores in Table S13 are simple mean marker scores, **not MCP-counter/CIBERSORTx deconvolution**.
 
-**Interpretation:** a coordinated interferon program is enriched in myeloid cells from immunotherapy-resistant melanoma, but bulk IFN-γ scoring does not recover it because bulk signal is dominated by T-cell-associated inflammation. Chronicity and causality are not proven by these data.
+**Interpretation:** a suggestive, fragile myeloid interferon-response signal in non-responders. Chronicity, causality, IFN-γ specificity, and clinical biomarker utility are **not** proven.
 
-## Myeloid gating definition
+## What changed in v1.3.0
 
-A cell was classified as myeloid-enriched when (mean of 18 myeloid markers − mean of 12 lymphoid markers) > 0 **and** at least one of 14 core myeloid markers exceeded 0.5 on the processed log2(TPM+1) scale. This rule reproduces the archived gate exactly (1,728 cells).
+- Cautious title/framing replacing earlier stronger claims; `manuscript.md` and `supplementary.md` updated (Markdown authoritative; DOCX/PDF not in this update).
+- Table S11: critique checks. Table S12: direction-proof rerun (explicit factor levels; all-33 values superseded by S13 due to patient-regex flaw). Table S13: corrected-patient rerun (Post_P3_2→P3, Post_P28_2→P28; 26 patients), log-cell sensitivity, bulk marker scores/standardized betas.
+- `rerun_direction_proof.R` / output and `corrected_rerun.R` / output archived with full sessionInfo (R 4.6.2, limma 4.0.1, fgsea 1.40.0 in reruns).
+- CITATION.cff and .zenodo.json updated to cautious title and Tables S1–S13.
 
-- **18 myeloid markers:** TYROBP, MSR1, LYZ, CD86, CD68, S100A8, FCER1G, C1QC, S100A9, ITGAM, CD14, C1QB, C1QA, CD163, CSF1R, FCGR3A, HLA-DRA, AIF1
-- **12 lymphoid markers:** CD4, CD79A, NKG7, GNLY, KLRD1, CD8A, MS4A1, CD3D, MZB1, CD19, CD3E, TRAC
-- **14 core myeloid markers (>0.5 criterion):** TYROBP, MSR1, LYZ, CD68, S100A8, FCER1G, C1QC, CD14, C1QB, C1QA, CD163, CSF1R, FCGR3A, AIF1
-
-Full lists are in `Table_S8_marker_gene_sets.csv`; per-sample gated counts are in `Table_S6_myeloid_counts.csv`.
-
-## Methods in brief
-
-- Pseudobulk: per patient/timepoint arithmetic mean of log2(TPM+1) across gated myeloid cells; samples with <10 myeloid cells excluded (33 retained). Aggregation implementation: `make_pseudobulk.awk`.
-- Differential expression: limma with design ~ response + timepoint, `duplicateCorrelation(block = patient)`, `lmFit` / `contrasts.fit` / `eBayes`; contrast non-responder − responder; Benjamini–Hochberg adjustment.
-- Pathway enrichment: fgsea on MSigDB Hallmark sets (`h.all.symbols.gmt`, already in this repository), genes ranked by limma moderated t, minSize = 15, maxSize = 500, seed 42, BH adjustment; camera/fry sensitivity analyses; leading-edge extraction (`Table_S7_leading_edge_genes.csv`).
-- Bulk scores: mean log2(FPKM+1) over 198 present Hallmark IFN-γ genes and recovered 10-gene myeloid / 9-present-gene T-cell marker sets (Table S10); Wilcoxon rank-sum tests, AUC, Pearson correlations, multivariable linear model.
-- Software: R 4.6.2 (Posit Cloud), limma 3.66, fgsea 1.36.2. See `sessionInfo.txt` and `sessionInfo_versions_note.txt` — note the archived `sessionInfo.txt` captured only base packages; package versions were recorded from the Posit session on 2026-12-22, and a full `sessionInfo()` with limma/fgsea attached should be re-captured at the next end-to-end rerun.
-
-## Contents
+## Contents of this update
 
 | File | Description |
 |---|---|
-| `analysis_pipeline_completed.R` | Completed pipeline: exact 18/12/14 marker lists and gating helper, limma + fgsea (Tables S1–S2), GSE91061 validation from Table S3 scores |
-| `analysis_script.R` | Original Posit Cloud analysis script (skeleton; retained for provenance) |
-| `make_pseudobulk.awk` | Pseudobulk aggregation implementation |
-| `make_figure1.py` | Generates Figure 1 from verified results |
-| `Fig1_workflow_and_key_finding.pdf` / `.png` | Figure 1 — study workflow and key finding |
-| `Fig2_IFN_gamma_GSEA.pdf` | Figure 2 — IFN-γ gene-set enrichment |
-| `Fig3_GSE91061_pre_boxplot.pdf` | Figure 3 — pre-treatment bulk IFN-γ by response |
-| `Fig4_GSE91061_dilution_correlations.pdf` | Figure 4 — bulk IFN-γ vs T-cell/myeloid scores |
-| `Table_S1_limma_myeloid_pseudobulk.csv` | Limma differential expression, myeloid pseudobulk (26,362 genes) |
-| `Table_S2_fgsea_hallmark.csv` | fgsea Hallmark pathway results |
-| `Table_S3_GSE91061_annotation_scores.csv` | GSE91061 sample annotation and IFN-γ / T-cell / myeloid scores |
-| `Table_S4_GSE91061_pre_validation.csv` | GSE91061 pre-treatment validation subset |
-| `Table_S5_lm_bulk_summary.txt` | Multivariable linear-model summary (bulk IFN-γ ~ T-cell + myeloid scores) |
-| `Table_S6_myeloid_counts.csv` | Gated myeloid cells per pseudobulk sample (33 samples, 1,651 cells) |
-| `Table_S7_leading_edge_genes.csv` | fgsea leading-edge genes (104 IFN-γ, 64 IFN-α) |
-| `Table_S8_marker_gene_sets.csv` | Exact 18 myeloid / 12 lymphoid marker gene sets |
-| `sessionInfo.txt`, `sessionInfo_versions_note.txt` | R session record and package-version note (see caveat above) |
-| `CITATION.cff`, `.zenodo.json` | Citation and Zenodo archive metadata |
-| `LICENSE` | MIT License |
+| `manuscript.md` | Cautious revised manuscript |
+| `supplementary.md` | Supplementary material incl. S11–S13 notes |
+| `Table_S11_critique_checks.csv` | Critique verification checks |
+| `Table_S12_*` | Direction-proof rerun summary/designs/fgsea/camera/fry |
+| `Table_S13_*` | Corrected rerun summary/designs/DEG/fgsea/camera/fry/marker scores/betas |
+| `rerun_direction_proof.R`, `rerun_direction_proof_output.txt` | Direction-proof script and output |
+| `corrected_rerun.R`, `corrected_rerun_output.txt` | Corrected-patient rerun script and output |
+| `CITATION.cff`, `.zenodo.json` | Citation / Zenodo metadata (Tables S1–S13) |
+| `README.md` | This file |
 
-## Reproducing the analysis
+Earlier files (Tables S1–S10, figures, pipeline code, LICENSE) remain in the repository from v1.2.1.
 
-1. Download the public source data from GEO: [GSE120575](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120575) (processed single-cell TPM matrix and cell metadata) and [GSE91061](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE91061) (bulk FPKM matrix and clinical annotation). Raw/processed GEO matrices are not redistributed here.
-2. In R (4.6.2) with `limma` 3.66 and `fgsea` 1.36.2, score cells with the 18/12 marker sets and apply the gating rule above (`gate_myeloid()` in `analysis_pipeline_completed.R`), then aggregate gated cells to patient/timepoint pseudobulk (≥10 cells/sample; `make_pseudobulk.awk`).
-3. Run the limma/fgsea section of `analysis_pipeline_completed.R` (inputs: `pseudobulk_clean.rds`, `myeloid_gate.rds`, `h.all.symbols.gmt`) to regenerate Tables S1–S2, and the GSE91061 section (input: `Table_S3_GSE91061_annotation_scores.csv`) for the bulk validation statistics.
-4. Regenerate Figure 1 with `python3 make_figure1.py`.
+## Data availability / funding / competing interests
 
-**Reproducibility note:** bulk score definition and marker lists were recovered by Posit reanalysis (archived score = 198-gene mean, r=1.000; Table S10). P4 annotation sensitivity and camera/fry results are in Table S10. Intermediate `.rds` objects are not in this repository. MSigDB GMT subject to MSigDB terms.
-
-## Data availability
-
-Source data are publicly available from GEO under GSE120575 and GSE91061. All derived data supporting the conclusions are in Tables S1–S8 in this repository. No new human participants were recruited; this is a secondary analysis of publicly available, de-identified data.
-
-## Funding and competing interests
-
-No funding was received for this work from any source. Muhammad Yasin is the owner of BioVerse, a business registered with the Federal Board of Revenue (FBR), Pakistan. No other competing interests are declared.
+Source data: GEO GSE120575 and GSE91061 (public, de-identified; no new participants). Derived tables S1–S13 in this repository. No funding was received. Muhammad Yasin is owner of BioVerse (FBR-registered, Pakistan); no other competing interests.
 
 ## Citation
 
-If you use this code or these results, please cite the archived release (concept DOI for the latest version):
+> Yasin, M. (2026). *A suggestive, fragile myeloid interferon-response signal in melanoma checkpoint-blockade non-responders: a cautious reanalysis of GSE120575 with bulk-cohort comparison* [Code and derived data]. BioVerse. Zenodo. https://doi.org/10.5281/zenodo.25531783
 
-> Yasin, M. (2026). *Cell-type-resolved interferon signaling reveals a myeloid interferon program in immunotherapy-resistant melanoma that bulk signatures miss* [Code and derived data]. BioVerse. Zenodo. https://doi.org/10.5281/zenodo.25531783
-
-```bibtex
-@software{yasin_myeloid_ifng_2026,
-  author    = {Yasin, Muhammad},
-  title     = {Cell-type-resolved interferon signaling reveals a myeloid
-               interferon program in immunotherapy-resistant melanoma
-               that bulk signatures miss},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25531783},
-  url       = {https://github.com/Yasin125323/myeloid-ifng-resistance}
-}
-```
-
-Please also cite the associated manuscript once published (link to be added). Earlier archived version: DOI [10.5281/zenodo.25531784](https://doi.org/10.5281/zenodo.25531784) (v1.0.1); a new release should be cut after this update so the Zenodo record carries the final title, author, and BioVerse affiliation.
+Concept DOI above resolves to latest version; v1.2.1 version DOI was 10.5281/zenodo.25540131. A v1.3.0 release will mint a new version DOI on archiving.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE). Copyright (c) 2026 Muhammad Yasin, BioVerse. Note: earlier Zenodo records for this repository were archived under CC-BY-4.0; the MIT license applies from this update onward as approved by the author on 2026-12-22.
-
-Sensitivity analyses: Table_S10_sensitivity_summary.csv, Table_S10_bulk_marker_scores.csv, Table_S10_camera_tables.csv, Table_S10_fry_tables.csv, sensitivity_analyses.R.
+MIT — see LICENSE in repository. Copyright (c) 2026 Muhammad Yasin, BioVerse.

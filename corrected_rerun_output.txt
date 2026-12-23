@@ -1,0 +1,278 @@
+Corrected rerun - Posit Cloud Untitled Project
+Date: 2026-12-23 07:36:40 UTC 
+MCPcounter package installed: FALSE 
+pb dim 26362x33 anno dim 33x2 gate cols sample,total_cells,gated_myeloid_cells,keep_pseudobulk_ge10 
+Patient mapping where old != corrected:
+     sample      response timepoint_chr patient_old patient
+  Post_P3_2 Non-responder          Post        P3_2      P3
+ Post_P28_2 Non-responder          Post       P28_2     P28
+Unique patients old: 28  corrected: 26 
+     
+      Post Pre
+  P1     1   0
+  P10    1   0
+  P11    1   0
+  P12    0   1
+  P14    1   0
+  P15    1   1
+  P16    1   0
+  P17    1   0
+  P18    1   0
+  P19    1   0
+  P2     0   1
+  P20    1   1
+  P22    1   0
+  P23    1   0
+  P24    0   1
+  P26    0   1
+  P27    0   1
+  P28    2   0
+  P29    0   1
+  P3     2   1
+  P30    1   0
+  P4     1   1
+  P5     1   0
+  P6     1   1
+  P7     1   0
+  P8     0   1
+response class factor levels Responder|Non-responder 
+timepoint class factor levels Pre|Post 
+               
+                Pre Post
+  Responder       4    5
+  Non-responder   8   16
+     sample      response timepoint patient cells log_cells
+    Post_P1     Responder      Post      P1    12  2.484907
+     Pre_P2 Non-responder       Pre      P2    40  3.688879
+     Pre_P3 Non-responder       Pre      P3    23  3.135494
+    Post_P3 Non-responder      Post      P3    31  3.433987
+  Post_P3_2 Non-responder      Post      P3    21  3.044522
+     Pre_P4 Non-responder       Pre      P4   110  4.700480
+    Post_P4     Responder      Post      P4    16  2.772589
+    Post_P5 Non-responder      Post      P5    45  3.806662
+     Pre_P6 Non-responder       Pre      P6    85  4.442651
+    Post_P6 Non-responder      Post      P6    91  4.510860
+    Post_P7     Responder      Post      P7    24  3.178054
+     Pre_P8     Responder       Pre      P8    45  3.806662
+   Post_P10 Non-responder      Post     P10    35  3.555348
+   Post_P11 Non-responder      Post     P11    34  3.526361
+    Pre_P12 Non-responder       Pre     P12    68  4.219508
+   Post_P14 Non-responder      Post     P14    70  4.248495
+    Pre_P15 Non-responder       Pre     P15    34  3.526361
+   Post_P15 Non-responder      Post     P15    35  3.555348
+   Post_P16 Non-responder      Post     P16    60  4.094345
+   Post_P17     Responder      Post     P17    16  2.772589
+   Post_P18 Non-responder      Post     P18    12  2.484907
+   Post_P19     Responder      Post     P19    54  3.988984
+    Pre_P20 Non-responder       Pre     P20    38  3.637586
+   Post_P20 Non-responder      Post     P20    16  2.772589
+   Post_P22 Non-responder      Post     P22    15  2.708050
+   Post_P23 Non-responder      Post     P23    40  3.688879
+    Pre_P24     Responder       Pre     P24    11  2.397895
+    Pre_P26     Responder       Pre     P26    15  2.708050
+    Pre_P27 Non-responder       Pre     P27    20  2.995732
+   Post_P28 Non-responder      Post     P28   352  5.863631
+ Post_P28_2 Non-responder      Post     P28    96  4.564348
+    Pre_P29     Responder       Pre     P29    14  2.639057
+   Post_P30 Non-responder      Post     P30    73  4.290459
+Hallmark pathways 50 IFN-gamma present 196 
+
+==== all33_base ====
+formula: ~0 + response + timepoint  n= 33 
+design colnames BEFORE renaming: responseResponder, responseNon-responder, timepointPost 
+design colnames AFTER renaming: Responder, NonResponder, Post 
+              Contrasts
+Levels         NonResponder_minus_Responder
+  Responder                              -1
+  NonResponder                            1
+  Post                                    0
+duplicateCorrelation block=patient (corrected) consensus: 0.226843383814405 
+IFN-gamma median logFC 0.457912292409843 mean 0.499167519175711 
+fgsea IFN-gamma NES 2.835334 ES 0.5723714 p 2.442449e-24 padj 1.221225e-22 size 196 
+fgsea IFN-alpha NES 2.948041 ES 0.6657381 p 2.549967e-20 padj 4.249946e-19 size 95 
+camera IFN-gamma Up P 8.870373e-08 FDR 1.377275e-06 NGenes 196 
+fry IFN-gamma Up P 0.03561623 FDR.Mixed 0.1135813 NGenes 196 
+Global Hallmark fgsea padj<0.05: 37 of 50  camera FDR<0.05: 28  fry FDR.Mixed<0.05: 0 
+Top 5 fgsea by padj:
+                            pathway      NES         padj size
+ HALLMARK_INTERFERON_GAMMA_RESPONSE 2.835334 1.221225e-22  196
+ HALLMARK_OXIDATIVE_PHOSPHORYLATION 2.796021 1.034642e-21  184
+ HALLMARK_INTERFERON_ALPHA_RESPONSE 2.948041 4.249946e-19   95
+            HALLMARK_MYC_TARGETS_V1 2.570512 3.075795e-16  193
+     HALLMARK_INFLAMMATORY_RESPONSE 2.452989 7.423776e-14  188
+
+==== all33_logcells ====
+formula: ~0 + response + timepoint + log_cells_c  n= 33 
+design colnames BEFORE renaming: responseResponder, responseNon-responder, timepointPost, log_cells_c 
+design colnames AFTER renaming: Responder, NonResponder, Post, log_cells_c 
+              Contrasts
+Levels         NonResponder_minus_Responder
+  Responder                              -1
+  NonResponder                            1
+  Post                                    0
+  log_cells_c                             0
+duplicateCorrelation block=patient (corrected) consensus: 0.253005504459819 
+IFN-gamma median logFC 0.296549472509713 mean 0.358799904280962 
+fgsea IFN-gamma NES 2.46074 ES 0.4809802 p 1.233173e-14 padj 3.082932e-13 size 196 
+fgsea IFN-alpha NES 2.844596 ES 0.6176689 p 4.979589e-16 padj 2.489794e-14 size 95 
+camera IFN-gamma Up P 1.927552e-05 FDR 0.0004818879 NGenes 196 
+fry IFN-gamma Up P 0.1914416 FDR.Mixed 0.8886421 NGenes 196 
+Global Hallmark fgsea padj<0.05: 14 of 50  camera FDR<0.05: 4  fry FDR.Mixed<0.05: 0 
+Top 5 fgsea by padj:
+                            pathway      NES         padj size
+ HALLMARK_INTERFERON_ALPHA_RESPONSE 2.844596 2.489794e-14   95
+ HALLMARK_INTERFERON_GAMMA_RESPONSE 2.460740 3.082932e-13  196
+ HALLMARK_OXIDATIVE_PHOSPHORYLATION 2.117647 1.158809e-07  184
+            HALLMARK_MYC_TARGETS_V1 1.856416 4.704519e-05  193
+          HALLMARK_MTORC1_SIGNALING 1.732979 5.265360e-04  193
+
+==== pre_only_base ====
+formula: ~0 + response  n= 12 
+design colnames BEFORE renaming: responseResponder, responseNon-responder 
+design colnames AFTER renaming: Responder, NonResponder 
+              Contrasts
+Levels         NonResponder_minus_Responder
+  Responder                              -1
+  NonResponder                            1
+IFN-gamma median logFC 0.624337499999999 mean 0.728736096938775 
+fgsea IFN-gamma NES 2.343732 ES 0.5452673 p 8.467712e-17 padj 4.233856e-15 size 196 
+fgsea IFN-alpha NES 2.355533 ES 0.5922916 p 6.429575e-12 padj 6.934974e-11 size 95 
+camera IFN-gamma Up P 2.257024e-07 FDR 3.761706e-06 NGenes 196 
+fry IFN-gamma Up P 0.09374082 FDR.Mixed 0.2140524 NGenes 196 
+Global Hallmark fgsea padj<0.05: 29 of 50  camera FDR<0.05: 10  fry FDR.Mixed<0.05: 0 
+Top 5 fgsea by padj:
+                            pathway      NES         padj size
+ HALLMARK_INTERFERON_GAMMA_RESPONSE 2.343732 4.233856e-15  196
+            HALLMARK_MYC_TARGETS_V1 2.326446 7.580510e-15  193
+ HALLMARK_OXIDATIVE_PHOSPHORYLATION 2.271914 2.432290e-13  184
+ HALLMARK_INTERFERON_ALPHA_RESPONSE 2.355533 6.934974e-11   95
+          HALLMARK_MTORC1_SIGNALING 2.131117 6.934974e-11  193
+
+==== pre_only_logcells ====
+formula: ~0 + response + log_cells_c  n= 12 
+design colnames BEFORE renaming: responseResponder, responseNon-responder, log_cells_c 
+design colnames AFTER renaming: Responder, NonResponder, log_cells_c 
+              Contrasts
+Levels         NonResponder_minus_Responder
+  Responder                              -1
+  NonResponder                            1
+  log_cells_c                             0
+IFN-gamma median logFC 0.530587743864015 mean 0.635018612158024 
+fgsea IFN-gamma NES 1.728681 ES 0.4552533 p 1.576729e-06 padj 1.313941e-05 size 196 
+fgsea IFN-alpha NES 1.979351 ES 0.5570191 p 3.240535e-07 padj 4.050668e-06 size 95 
+camera IFN-gamma Up P 0.0002227708 FDR 0.001856424 NGenes 196 
+fry IFN-gamma Up P 0.2409371 FDR.Mixed 0.9322696 NGenes 196 
+Global Hallmark fgsea padj<0.05: 18 of 50  camera FDR<0.05: 9  fry FDR.Mixed<0.05: 0 
+Top 5 fgsea by padj:
+                            pathway      NES         padj size
+            HALLMARK_MYC_TARGETS_V1 2.112422 6.780490e-13  193
+ HALLMARK_OXIDATIVE_PHOSPHORYLATION 2.097165 3.756236e-12  184
+          HALLMARK_MTORC1_SIGNALING 1.888624 2.532664e-08  193
+ HALLMARK_INTERFERON_ALPHA_RESPONSE 1.979351 4.050668e-06   95
+         HALLMARK_PROTEIN_SECRETION 1.951391 1.092378e-05   93
+
+==== PSEUDOBULK SUMMARY (Non-responder minus Responder) ====
+             model  n n_Responder n_Non_responder n_patients consensus_correlation median_cells ifn_median_logFC ifn_mean_logFC fgsea_NES  fgsea_ES   fgsea_pval   fgsea_padj fgsea_size fgsea_alpha_NES fgsea_alpha_padj
+        all33_base 33           9              24         26             0.2268434           35        0.4579123      0.4991675  2.835334 0.5723714 2.442449e-24 1.221225e-22        196        2.948041     4.249946e-19
+    all33_logcells 33           9              24         26             0.2530055           35        0.2965495      0.3587999  2.460740 0.4809802 1.233173e-14 3.082932e-13        196        2.844596     2.489794e-14
+     pre_only_base 12           4               8         12                    NA           36        0.6243375      0.7287361  2.343732 0.5452673 8.467712e-17 4.233856e-15        196        2.355533     6.934974e-11
+ pre_only_logcells 12           4               8         12                    NA           36        0.5305877      0.6350186  1.728681 0.4552533 1.576729e-06 1.313941e-05        196        1.979351     4.050668e-06
+ camera_Direction camera_PValue   camera_FDR fry_Direction fry_PValue fry_FDR_Mixed hallmark_fgsea_padj_lt_0.05 hallmark_camera_FDR_lt_0.05 hallmark_fry_FDRMixed_lt_0.05
+               Up  8.870373e-08 1.377275e-06            Up 0.03561623     0.1135813                          37                          28                             0
+               Up  1.927552e-05 4.818879e-04            Up 0.19144160     0.8886421                          14                           4                             0
+               Up  2.257024e-07 3.761706e-06            Up 0.09374082     0.2140524                          29                          10                             0
+               Up  2.227708e-04 1.856424e-03            Up 0.24093714     0.9322696                          18                           9                             0
+
+==== GSE91061 BULK MARKER SCORES (MCP-counter-like, not MCP-counter unless package present) ====
+bulk anno dim 109x8 cols geo_accession,sample,visit,response_raw,response_binary,ifng_score,mye_bulk_score,tcell_bulk_score 
+log2fpkm dim 22065x109 range 0-16.3557799183969 
+         cell_type n_markers n_present                                                                   present missing
+           T_cells         9         8                                   CD3D;CD3E;CD3G;CD8A;CD8B;CD4;TRAC;TRBC1   TRBC2
+ Myeloid_monocytic        13        13 CD14;CD68;CSF1R;CD163;C1QA;C1QB;C1QC;TYROBP;FCER1G;AIF1;LYZ;S100A8;S100A9        
+          NK_cells         8         8                              NKG7;GNLY;KLRD1;KLRB1;NCAM1;FCGR3A;PRF1;GZMB        
+           B_cells         7         7                                    CD19;MS4A1;CD79A;CD79B;CD22;BANK1;MZB1        
+       Fibroblasts         8         8                              COL1A1;COL1A2;COL3A1;DCN;LUM;PDGFRA;FAP;THY1        
+       Endothelial         8         8                                  PECAM1;CDH5;VWF;KDR;ENG;ESAM;CLDN5;RAMP2        
+IFN-gamma genes present in log2fpkm: 198 
+bulk annotation id column: sample 
+  geo_accession             sample visit response_raw response_binary ifng_score mye_bulk_score tcell_bulk_score
+1    GSM2420259 Pt1_Pre_AD101148-6   Pre           PD   Non-responder   4.278338       7.120180         3.885604
+2    GSM2420260  Pt1_On_AD174047-6    On           PD   Non-responder   3.457321       5.726498         2.349508
+3    GSM2420261 Pt2_Pre_AD101150-6   Pre           SD   Non-responder   4.502659       7.467399         3.508029
+visit_col visit resp_col response_raw 
+     
+      PD PRCR SD UNK
+  On  25   13 18   2
+  Pre 23   10 16   2
+bulk pre n 49  responders(PRCR) 10  non-responders(PD/SD) 39 
+Bulk pre group means:
+ response nonresponder_binary ifng_score_recomputed marker_T_cells marker_Myeloid_monocytic marker_NK_cells marker_B_cells marker_Fibroblasts marker_Endothelial
+     PRCR                   0              3.779759       3.118218                 6.229367        2.830619       2.650899           5.557519           3.292018
+       PD                   1              3.492097       2.243899                 5.939052        2.448587       1.611852           5.450493           2.884903
+       SD                   1              3.641262       2.446749                 5.849654        2.408166       1.701933           5.607774           3.089552
+Correlations with IFN-gamma score (pre):
+                    score pearson_r_with_ifng spearman_r_with_ifng
+    ifng_score_recomputed           1.0000000            1.0000000
+           marker_T_cells           0.8757162            0.8863265
+ marker_Myeloid_monocytic           0.7829835            0.7727551
+          marker_NK_cells           0.8589025            0.8642857
+           marker_B_cells           0.5821478            0.6000000
+       marker_Fibroblasts           0.4948691            0.5057143
+       marker_Endothelial           0.5040722            0.5256122
+Bulk betas (nonresponder_binary: PD/SD=1 vs PRCR=0; standardized_beta = beta*sd(x)/sd(y)):
+                    model                       term    estimate  std_error          t      p_value standardized_beta  n  r_squared adj_r_squared
+               bulk_unadj                (Intercept)  3.77975871 0.21001603 17.9974774 1.019148e-22                NA 49 0.01931089  -0.001554834
+               bulk_unadj        nonresponder_binary -0.22646579 0.23540635 -0.9620207 3.409627e-01       -0.13896364 49 0.01931089  -0.001554834
+       bulk_T_myeloid_adj                (Intercept)  1.91172655 0.22547504  8.4786615 7.004067e-11                NA 49 0.80061461   0.787322254
+       bulk_T_myeloid_adj        nonresponder_binary  0.09685374 0.11351509  0.8532235 3.980543e-01        0.05943126 49 0.80061461   0.787322254
+       bulk_T_myeloid_adj             marker_T_cells  0.35903208 0.05583480  6.4302563 7.158949e-08        0.69349362 49 0.80061461   0.787322254
+       bulk_T_myeloid_adj   marker_Myeloid_monocytic  0.12015537 0.04893618  2.4553482 1.800321e-02        0.25743813 49 0.80061461   0.787322254
+     bulk_all_markers_adj                (Intercept)  1.86736879 0.27338047  6.8306590 2.858936e-08                NA 49 0.81247011   0.780452814
+     bulk_all_markers_adj        nonresponder_binary  0.09964045 0.12070459  0.8254902 4.138709e-01        0.06114124 49 0.81247011   0.780452814
+     bulk_all_markers_adj             marker_T_cells  0.32962756 0.11721446  2.8121749 7.517111e-03        0.63669689 49 0.81247011   0.780452814
+     bulk_all_markers_adj   marker_Myeloid_monocytic  0.05105009 0.06962068  0.7332605 4.675717e-01        0.10937706 49 0.81247011   0.780452814
+     bulk_all_markers_adj            marker_NK_cells  0.13636208 0.12122939  1.1248269 2.672045e-01        0.22519251 49 0.81247011   0.780452814
+     bulk_all_markers_adj             marker_B_cells -0.04875703 0.06072455 -0.8029212 4.266505e-01       -0.10383188 49 0.81247011   0.780452814
+     bulk_all_markers_adj         marker_Fibroblasts -0.02532231 0.05415196 -0.4676158 6.425354e-01       -0.06855674 49 0.81247011   0.780452814
+     bulk_all_markers_adj         marker_Endothelial  0.13685212 0.12448174  1.0993751 2.780182e-01        0.15615625 49 0.81247011   0.780452814
+          bulk_unadj_stdY                (Intercept)  0.27161644 0.31647351  0.8582596 3.951050e-01                NA 49 0.01931089  -0.001554834
+          bulk_unadj_stdY        nonresponder_binary -0.34126168 0.35473423 -0.9620207 3.409627e-01       -0.13896364 49 0.01931089  -0.001554834
+   bulk_T_myeloid_adj_std                (Intercept) -0.11616354 0.15124907 -0.7680281 4.464822e-01                NA 49 0.80061461   0.787322254
+   bulk_T_myeloid_adj_std        nonresponder_binary  0.14594907 0.17105609  0.8532235 3.980543e-01        0.05943126 49 0.80061461   0.787322254
+   bulk_T_myeloid_adj_std           z_marker_T_cells  0.69349362 0.10784852  6.4302563 7.158949e-08        0.69349362 49 0.80061461   0.787322254
+   bulk_T_myeloid_adj_std z_marker_Myeloid_monocytic  0.25743813 0.10484791  2.4553482 1.800321e-02        0.25743813 49 0.80061461   0.787322254
+ bulk_all_markers_adj_std                (Intercept) -0.11950585 0.15949539 -0.7492746 4.579693e-01                NA 49 0.81247011   0.780452814
+ bulk_all_markers_adj_std        nonresponder_binary  0.15014837 0.18188995  0.8254902 4.138709e-01        0.06114124 49 0.81247011   0.780452814
+ bulk_all_markers_adj_std           z_marker_T_cells  0.63669689 0.22640729  2.8121749 7.517111e-03        0.63669689 49 0.81247011   0.780452814
+ bulk_all_markers_adj_std z_marker_Myeloid_monocytic  0.10937706 0.14916534  0.7332605 4.675717e-01        0.10937706 49 0.81247011   0.780452814
+ bulk_all_markers_adj_std          z_marker_NK_cells  0.22519251 0.20020192  1.1248269 2.672045e-01        0.22519251 49 0.81247011   0.780452814
+ bulk_all_markers_adj_std           z_marker_B_cells -0.10383188 0.12931764 -0.8029212 4.266505e-01       -0.10383188 49 0.81247011   0.780452814
+ bulk_all_markers_adj_std       z_marker_Fibroblasts -0.06855674 0.14660911 -0.4676158 6.425354e-01       -0.06855674 49 0.81247011   0.780452814
+ bulk_all_markers_adj_std       z_marker_Endothelial  0.15615625 0.14204093  1.0993751 2.780182e-01        0.15615625 49 0.81247011   0.780452814
+
+sessionInfo:
+R version 4.6.2 (2026-10-29)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8        LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8    LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] fgsea_1.40.0 limma_4.0.1 
+
+loaded via a namespace (and not attached):
+ [1] RColorBrewer_1.1-3  R6_2.6.1            codetools_0.2-20    fastmatch_1.1-8     Matrix_1.7-6        lattice_0.23-1      farver_2.1.2        gtable_0.3.6        glue_1.8.1          parallel_4.6.2     
+[11] lifecycle_1.0.5     ggplot2_4.0.5       cli_3.6.6           S7_1.0.1            scales_1.4.0        vctrs_0.7.4         grid_4.6.2          data.table_1.18.6.1 statmod_1.5.3       compiler_4.6.2     
+[21] tools_4.6.2         cowplot_1.2.0       Rcpp_1.1.2          rlang_1.3.0         BiocParallel_1.48.1

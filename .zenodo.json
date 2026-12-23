@@ -1,1 +1,33 @@
-{"access_right":"open","creators":[{"affiliation":"BioVerse (registered with the Federal Board of Revenue [FBR], Pakistan), Post Office Qutabpur, Chak No. 315/WB, Tehsil Dunyapur, District Lodhran, Pakistan","name":"Yasin, Muhammad"}],"description":"Code, figures, and derived result tables (Tables S1-S10) supporting the manuscript of the same title by Muhammad Yasin (BioVerse). Myeloid interferon signaling is enriched in immunotherapy non-responders in GSE120575 single-cell pseudobulk (1,728 gated myeloid cells; HALLMARK_INTERFERON_GAMMA_RESPONSE NES 2.835, adjusted p 1.22e-22), while bulk IFN-gamma scoring in GSE91061 does not separate response groups (AUC 0.590, p 0.398) and mainly tracks T-cell-associated inflammation (r 0.872). No funding was received for this work from any source.","keywords":["melanoma","immunotherapy resistance","interferon-gamma","myeloid cells","single-cell RNA sequencing","pseudobulk","biomarker","GSE120575","GSE91061"],"license":"MIT","related_identifiers":[{"identifier":"https://github.com/Yasin125323/myeloid-ifng-resistance","relation":"isSupplementTo","scheme":"url"}],"title":"Cell-type-resolved interferon signaling reveals a myeloid interferon program in immunotherapy-resistant melanoma that bulk signatures miss","upload_type":"software"}
+{
+  "access_right": "open",
+  "creators": [
+    {
+      "affiliation": "BioVerse (registered with the Federal Board of Revenue [FBR], Pakistan), Post Office Qutabpur, Chak No. 315/WB, Tehsil Dunyapur, District Lodhran, Pakistan",
+      "name": "Yasin, Muhammad",
+      "orcid": "0009-0006-7884-1338"
+    }
+  ],
+  "description": "Version 1.3.0 cautious revision (23 Dec 2026). Code, manuscript, supplementary material, and derived result tables (Tables S1-S13) supporting the manuscript of the same title by Muhammad Yasin (BioVerse). Corrected explicit-level rerun proves contrast direction (IFN-gamma higher in non-responders, median logFC +0.458, NES 2.835) but signal is broad/interferon-wide (IFN-alpha NES 2.948, 48/50 Hallmark NES>0), no gene FDR<0.05, fry non-significant, P4-annotation and cell-count sensitive. Bulk IFN-gamma in GSE91061 is an imprecise null (AUC 0.590, p 0.398) mainly tracking T-cell inflammation; marker scores are not MCP-counter deconvolution. Independent validation required. No funding received.",
+  "keywords": [
+    "melanoma",
+    "immunotherapy resistance",
+    "interferon-gamma",
+    "myeloid cells",
+    "single-cell RNA sequencing",
+    "pseudobulk",
+    "biomarker",
+    "GSE120575",
+    "GSE91061"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Yasin125323/myeloid-ifng-resistance",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "title": "A suggestive, fragile myeloid interferon-response signal in melanoma checkpoint-blockade non-responders: a cautious reanalysis of GSE120575 with bulk-cohort comparison",
+  "upload_type": "software",
+  "version": "1.3.0"
+}
