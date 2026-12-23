@@ -1,0 +1,8 @@
+"score","pearson_r_with_ifng","spearman_r_with_ifng"
+"ifng_score_recomputed",1,1
+"marker_T_cells",0.875716199668978,0.886326530612245
+"marker_Myeloid_monocytic",0.782983491642256,0.772755102040816
+"marker_NK_cells",0.858902477404796,0.864285714285714
+"marker_B_cells",0.582147815094053,0.6
+"marker_Fibroblasts",0.494869148364206,0.505714285714286
+"marker_Endothelial",0.504072193825786,0.525612244897959
